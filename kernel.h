@@ -65,3 +65,7 @@ struct sbiret {
 #define PAGE_W    (1 << 2)   // 可写
 #define PAGE_X    (1 << 3)   // 可执行
 #define PAGE_U    (1 << 4)   // 用户（用户模式可访问）
+// 应用程序镜像的基础虚拟地址。这需要与 `user.ld` 中定义的起始地址匹配。
+#define USER_BASE 0x1000000
+#define SSTATUS_SPIE (1 << 5)
+#define SCAUSE_ECALL 8
